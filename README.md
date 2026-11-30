@@ -1,701 +1,1773 @@
-# _Practicals
+****PRACTICAL 1
+A] INSERT AT BEGINNING****
 
-# 1.roots of an equation 
 
-import math
+#include <iostream>
+using namespace std;
 
+// Creating a node
+struct Node {
+    int data;
+    Node* next;
+};
 
-# Quadratic equation: ax² + bx + c = 0
+Node* head = NULL;
 
-a = 1
+// Function to insert at beginning
+void insertBeginning(int value) {
+    Node* newNode = new Node();
 
-b = -3
+    newNode->data = value;
+    newNode->next = head;
 
-c = 2
+    head = newNode;
+}
 
+// Function to display linked list
+void display() {
+    Node* temp = head;
 
-d = b**2 - 4*a*c
-
-
-if d > 0:
-
-    root1 = (-b + math.sqrt(d)) / (2*a)
-    
-    root2 = (-b - math.sqrt(d)) / (2*a)
-    
-    print("Real and distinct roots:", root1, "and", root2)
-    
-elif d == 0:
-
-    root = -b / (2*a)
-    
-    print("Real and equal roots:", root)
-    
-else:
-
-    realPart = -b / (2*a)
-    
-    imagPart = math.sqrt(abs(d)) / (2*a)
-    
-    print(f"Complex roots: {realPart}+{imagPart}i and {realPart}-{imagPart}i")
-    
-
-      _________output__________
-
-      
-
-Real and distinct roots: 2.0 and 1.0
-
-
-
-
-# 2. finding prime number 
-
-
-
-def is_prime(num):
-
-    if num < 2:
-    
-        return False
-        
-    for i in range(2, int(num**0.5)+1):
-    
-        if num % i == 0:
-        
-            return False
-            
-    return True
-    
-
-def primes_till_n(n):
-
-    return [i for i in range(2, n+1) if is_prime(i)]
-    
-
-def first_n_primes(n):
-
-    primes = []
-    
-    num = 2
-    
-    while len(primes) < n:
-    
-        if is_prime(num):
-        
-            primes.append(num)
-            
-        num += 1
-        
-    return primes
-    
-
-n = 10
-
-print(n, "is prime?", is_prime(n))
-
-print("Prime numbers till", n, ":", primes_till_n(n))
-
-print("First", n, "prime numbers:", first_n_primes(n))
-
-
-
-     _________output________
-     
-
-
-10 is prime? False
-
-Prime numbers till 10 : [2, 3, 5, 7]
-
-First 10 prime numbers: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
-
-
-
-
-# 3. pyramid pattern
-
-
-
-rows = int(input("Enter number of rows: "))
-
-
-# Pyramid
-
-print("Pyramid Pattern:")
-
-for i in range(1, rows + 1):
-
-    print(" " * (rows - i) + "* " * i)
-    
-
-# Reverse Pyramid
-
-print("\nReverse Pyramid Pattern:")
-
-for i in range(rows, 0, -1):
-
-    print(" " * (rows - i) + "* " * i)
-    
-
-
-      ______output_______
-      
-
-# for 4 rows 
-
-Pyramid Pattern:
-
-   *
-   
-  * *
-    
- * * * 
- 
-* * * * 
-
-
-Reverse Pyramid Pattern:
-
-* * * * 
-
- * * * 
-
-  * *
-
-   *
-
-
-
-
-
-
-# 4. entering a character and operations on the same 
-
-
-
-
-ch = input("Enter any character: ")
-
-
-if ch.isalpha():
-
-    print("It is a letter.")
-    
-    if ch.isupper():
-    
-        print("It is uppercase.")
-        
-    else:
-    
-        print("It is lowercase.")
-        
-elif ch.isdigit():
-
-    print("It is a numeric digit.")
-    
-    num_names = {
-    
-        '0': 'ZERO', '1': 'ONE', '2': 'TWO', '3': 'THREE',
-        
-        '4': 'FOUR', '5': 'FIVE', '6': 'SIX', '7': 'SEVEN',
-        
-        '8': 'EIGHT', '9': 'NINE'
-        
+    while (temp != NULL) {
+        cout << temp->data << " -> ";
+        temp = temp->next;
     }
-    
-    print("Digit in words:", num_names[ch])
-    
-else:
 
-    print("It is a special character.")
-    
+    cout << "NULL" << endl;
+}
 
+int main() {
+    insertBeginning(30);
+    insertBeginning(20);
+    insertBeginning(10);
 
+    cout << "Linked List: ";
+    display();
 
-       _______output________
-       
 
 
+    g++ practical1.cpp -o practical1
+    .\practical1.exe
 
-     for ch=9 
 
 
-It is a numeric digit.
+**B] INSERT AT GIVEN POSITION** 
 
-Digit in words: NINE
 
+#include <iostream>
+using namespace std;
 
+struct Node {
+    int data;
+    Node* next;
+};
 
+Node* head = NULL;
 
-# 5. String Operations
+// Insert at a given position
+void insertPosition(int value, int position) {
+    Node* newNode = new Node();
+    newNode->data = value;
 
+    if (position == 1) {
+        newNode->next = head;
+        head = newNode;
+        return;
+    }
 
+    Node* temp = head;
 
-s = input("Enter a string: ")
+    for (int i = 1; i < position - 1 && temp != NULL; i++) {
+        temp = temp->next;
+    }
 
+    if (temp == NULL) {
+        cout << "Invalid position" << endl;
+        delete newNode;
+        return;
+    }
 
-# a) Frequency of a character
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
 
-ch = input("Enter character to find frequency: ")
+// Display linked list
+void display() {
+    Node* temp = head;
 
-print("Frequency of", ch, ":", s.count(ch))
+    while (temp != NULL) {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    }
 
+    cout << "NULL" << endl;
+}
 
-# b) Replace a character
+int main() {
+    insertPosition(10, 1);
+    insertPosition(20, 2);
+    insertPosition(30, 3);
 
-old = input("Enter character to replace: ")
+    cout << "Before insertion: ";
+    display();
 
-new = input("Enter new character: ")
+    insertPosition(25, 3);
 
-print("String after replacement:", s.replace(old, new))
+    cout << "After insertion: ";
+    display();
 
+    return 0;
+}
 
-# c) Remove first occurrence
 
-ch = input("Enter character to remove first occurrence: ")
+****C]** DELETE FROM BEGINNING** ****
 
-print("After removing first occurrence:", s.replace(ch, '', 1))
 
+#include <iostream>
+using namespace std;
 
-# d) Remove all occurrences
+struct Node {
+    int data;
+    Node* next;
+};
 
-ch = input("Enter character to remove all occurrences: ")
+Node* head = NULL;
 
-print("After removing all occurrences:", s.replace(ch, ''))
+// Insert nodes
+void insert(int value) {
+    Node* newNode = new Node();
+    newNode->data = value;
+    newNode->next = head;
+    head = newNode;
+}
 
+// Delete from beginning
+void deleteBeginning() {
+    if (head == NULL) {
+        cout << "List is empty!" << endl;
+        return;
+    }
 
+    Node* temp = head;
+    head = head->next;
 
-      _____output_____
-      
+    delete temp;
+}
 
+// Display linked list
+void display() {
+    Node* temp = head;
 
-    for s= banana
+    while (temp != NULL) {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    }
 
+    cout << "NULL" << endl;
+}
 
-s = "banana"
+int main() {
+    insert(30);
+    insert(20);
+    insert(10);
 
+    cout << "Before deletion: ";
+    display();
 
-print("Frequency of 'a':", s.count('a'))
+    deleteBeginning();
 
-print("Replace 'a' with 'o':", s.replace('a', 'o'))
+    cout << "After deletion: ";
+    display();
 
-print("Remove first occurrence of 'a':", s.replace('a', '', 1))
+    return 0;
+}
 
-print("Remove all occurrences of 'a':", s.replace('a', ''))
 
+**D] SEARCHING AN ELEMENT IN SINGLED LIST**
 
 
-Frequency of 'a': 3
+#include <iostream>
+using namespace std;
 
-Replace 'a' with 'o': bonono
+struct Node {
+    int data;
+    Node* next;
+};
 
-Remove first occurrence of 'a': bnana
+Node* head = NULL;
 
-Remove all occurrences of 'a': bnn
+// Insert a node
+void insert(int value) {
+    Node* newNode = new Node();
+    newNode->data = value;
+    newNode->next = NULL;
 
+    if (head == NULL) {
+        head = newNode;
+        return;
+    }
 
+    Node* temp = head;
 
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
 
+    temp->next = newNode;
+}
 
+// Search an element
+void search(int key) {
+    Node* temp = head;
+    int position = 1;
 
-# 6. swap function 
+    while (temp != NULL) {
+        if (temp->data == key) {
+            cout << "Element found at position "
+                 << position << endl;
+            return;
+        }
 
+        temp = temp->next;
+        position++;
+    }
 
+    cout << "Element not found!" << endl;
+}
 
+// Display linked list
+void display() {
+    Node* temp = head;
 
-str1 = "Hello"
+    while (temp != NULL) {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    }
 
-str2 = "World"
+    cout << "NULL" << endl;
+}
 
-n = 2
+int main() {
+    insert(10);
+    insert(20);
+    insert(30);
+    insert(40);
 
+    cout << "Linked List: ";
+    display();
 
-new_str1 = str2[:n] + str1[n:]
+    search(30);
 
-new_str2 = str1[:n] + str2[n:]
+    return 0;
+}
 
 
-print("After swapping:")
 
-print("String 1:", new_str1)
+****PRACTICAL 2 DOUBLE LINKED LIST**
 
-print("String 2:", new_str2)
+A]
 
+#include <iostream>
+using namespace std;
 
+struct Node {
+    int data;
+    Node* prev;
+    Node* next;
+};
 
-       _____output_____
+Node* head = NULL;
 
+// Insert at beginning
+void insertBeginning(int value) {
+    Node* newNode = new Node();
 
+    newNode->data = value;
+    newNode->prev = NULL;
+    newNode->next = head;
 
-After swapping:
+    if (head != NULL) {
+        head->prev = newNode;
+    }
 
-String 1: Werlo
+    head = newNode;
+}
 
-String 2: Holld
+// Display list
+void display() {
+    Node* temp = head;
 
+    while (temp != NULL) {
+        cout << temp->data << " <-> ";
+        temp = temp->next;
+    }
 
+    cout << "NULL" << endl;
+}
 
+int main() {
+    insertBeginning(30);
+    insertBeginning(20);
+    insertBeginning(10);
 
-# 7. indices program
+    cout << "Doubly Linked List: ";
+    display();
 
+    return 0;
+}
 
+B]
 
+#include <iostream>
+using namespace std;
 
-def find_indices(s1, s2):
+struct Node {
+    int data;
+    Node* prev;
+    Node* next;
+};
 
-    indices = []
-    
-    start = 0
-    
-    while True:
-    
-        pos = s1.find(s2, start)
-        
-        if pos == -1:
-        
-            break
-            
-        indices.append(pos)
-        
-        start = pos + 1
-        
-    return indices if indices else -1
-    
+Node* head = NULL;
 
-print(find_indices("banana", "an"))
+// Insert at end
+void insertEnd(int value) {
+    Node* newNode = new Node();
 
+    newNode->data = value;
+    newNode->next = NULL;
 
+    if (head == NULL) {
+        newNode->prev = NULL;
+        head = newNode;
+        return;
+    }
 
+    Node* temp = head;
 
-          _____output_____
-          
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
 
+    temp->next = newNode;
+    newNode->prev = temp;
+}
 
-[1, 3]
+// Display list
+void display() {
+    Node* temp = head;
 
+    while (temp != NULL) {
+        cout << temp->data << " <-> ";
+        temp = temp->next;
+    }
 
+    cout << "NULL" << endl;
+}
 
+int main() {
+    insertEnd(10);
+    insertEnd(20);
+    insertEnd(30);
+    insertEnd(40);
 
+    cout << "Doubly Linked List: ";
+    display();
 
+    return 0;
+}
 
-# 8. list operations
 
+C]
 
 
+#include <iostream>
+using namespace std;
 
-lst = [1, 2, 3, 4, 'a', 6, 8.5, 10]
+struct Node {
+    int data;
+    Node* prev;
+    Node* next;
+};
 
-cubes = []
+Node* head = NULL;
 
-for i in lst:
+// Insert at end
+void insertEnd(int value) {
+    Node* newNode = new Node();
+    newNode->data = value;
+    newNode->next = NULL;
 
-    if isinstance(i, int) and i % 2 == 0:
-    
-        cubes.append(i**3)
-        
-print("Cubes of even integers (for loop):", cubes)
+    if (head == NULL) {
+        newNode->prev = NULL;
+        head = newNode;
+        return;
+    }
 
+    Node* temp = head;
 
-lst = [1, 2, 3, 4, 'a', 6, 8.5, 10]
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
 
-cubes = [i**3 for i in lst if isinstance(i, int) and i % 2 == 0]
+    temp->next = newNode;
+    newNode->prev = temp;
+}
 
-print("Cubes of even integers (list comprehension):", cubes)
+// Delete from beginning
+void deleteBeginning() {
+    if (head == NULL) {
+        cout << "List is empty!" << endl;
+        return;
+    }
 
+    Node* temp = head;
+    head = head->next;
 
+    if (head != NULL) {
+        head->prev = NULL;
+    }
 
+    delete temp;
+}
 
-     ______output______
-     
+// Display list
+void display() {
+    Node* temp = head;
 
+    while (temp != NULL) {
+        cout << temp->data << " <-> ";
+        temp = temp->next;
+    }
 
+    cout << "NULL" << endl;
+}
 
-Cubes of even integers (for loop): [8, 64, 216, 1000]
+int main() {
+    insertEnd(10);
+    insertEnd(20);
+    insertEnd(30);
+    insertEnd(40);
 
-Cubes of even integers (list comprehension): [8, 64, 216, 1000]
+    cout << "Before deletion: ";
+    display();
 
+    deleteBeginning();
 
+    cout << "After deletion: ";
+    display();
 
+    return 0;
+}
 
-# 9. file operations 
 
+D]
 
 
-'''
+#include <iostream>
+using namespace std;
 
-SAMPLE TEXT
+struct Node {
+    int data;
+    Node* prev;
+    Node* next;
+};
 
+Node* head = NULL;
 
-Hello world
+// Insert at end
+void insertEnd(int value) {
+    Node* newNode = new Node();
+    newNode->data = value;
+    newNode->next = NULL;
 
-Python is fun
+    if (head == NULL) {
+        newNode->prev = NULL;
+        head = newNode;
+        return;
+    }
 
-File handling 
+    Node* temp = head;
 
-'''
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
 
+    temp->next = newNode;
+    newNode->prev = temp;
+}
 
+// Delete from end
+void deleteEnd() {
+    if (head == NULL) {
+        cout << "List is empty!" << endl;
+        return;
+    }
 
+    if (head->next == NULL) {
+        delete head;
+        head = NULL;
+        return;
+    }
 
-filename = "sample.txt"
+    Node* temp = head;
 
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
 
-with open(filename, 'r') as f:
+    temp->prev->next = NULL;
 
-    lines = f.readlines()
-    
+    delete temp;
+}
 
-char_count = sum(len(line) for line in lines)
+// Display list
+void display() {
+    Node* temp = head;
 
-word_count = sum(len(line.split()) for line in lines)
+    while (temp != NULL) {
+        cout << temp->data << " <-> ";
+        temp = temp->next;
+    }
 
-line_count = len(lines)
+    cout << "NULL" << endl;
+}
 
+int main() {
+    insertEnd(10);
+    insertEnd(20);
+    insertEnd(30);
+    insertEnd(40);
 
-print("Characters:", char_count)
+    cout << "Before deletion: ";
+    display();
 
-print("Words:", word_count)
+    deleteEnd();
 
-print("Lines:", line_count)
+    cout << "After deletion: ";
+    display();
 
+    return 0;
+}
 
-# Frequency of each character
 
-freq = {}
 
-for line in lines:
+**PRACTICAL 3 CIRCULAR LINKED LIST**
 
-    for ch in line:
-    
-        freq[ch] = freq.get(ch, 0) + 1
-        
-print("Character frequency:", freq)
+A]
 
 
-# Words in reverse order
+#include <iostream>
+using namespace std;
 
-words = []
+struct Node {
+    int data;
+    Node* next;
+};
 
-for line in lines:
+Node* head = NULL;
 
-    words.extend(line.split())
-    
-print("Words in reverse:", ' '.join(words[::-1]))
+// Insert at end
+void insert(int value) {
+    Node* newNode = new Node();
+    newNode->data = value;
 
+    if (head == NULL) {
+        head = newNode;
+        newNode->next = head;
+        return;
+    }
 
-# Copy even/odd lines
+    Node* temp = head;
 
-with open('File1.txt', 'w') as even, open('File2.txt', 'w') as odd:
+    while (temp->next != head) {
+        temp = temp->next;
+    }
 
-    for i, line in enumerate(lines, 1):
-    
-        if i % 2 == 0:
-        
-            even.write(line)
-            
-        else:
-        
-            odd.write(line)
-            
+    temp->next = newNode;
+    newNode->next = head;
+}
 
+// Display circular linked list
+void display() {
+    if (head == NULL) {
+        cout << "List is empty!";
+        return;
+    }
 
+    Node* temp = head;
 
+    do {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    } while (temp != head);
 
-                   _____output_____
+    cout << "Back to Head" << endl;
+}
 
+int main() {
+    insert(10);
+    insert(20);
+    insert(30);
+    insert(40);
 
+    cout << "Circular Linked List: ";
+    display();
 
-Characters: 37
+    return 0;
+}
 
-Words: 6
 
-Lines: 3
+B]
 
-Character frequency: {'H':1,'e':3,'l':6,'o':2,' 
 
-':4,'w':1,'r':1,'d':2,'P':1,'y':1,'t':1,'h':1,'n':1,'i':3,'s':1,'f':1,'u':1,'F':1,'a':1,'g':1,'\n':2}
+#include <iostream>
+using namespace std;
 
-Words in reverse: handling File fun is Python world Hello
+struct Node {
+    int data;
+    Node* next;
+};
 
+Node* head = NULL;
 
+// Insert at end
+void insert(int value) {
+    Node* newNode = new Node();
+    newNode->data = value;
 
+    if (head == NULL) {
+        head = newNode;
+        newNode->next = head;
+        return;
+    }
 
+    Node* temp = head;
 
-# 10. Class Function 
+    while (temp->next != head) {
+        temp = temp->next;
+    }
 
+    temp->next = newNode;
+    newNode->next = head;
+}
 
+// Delete an element
+void deleteNode(int key) {
+    if (head == NULL) {
+        cout << "List is empty!" << endl;
+        return;
+    }
 
-import math
+    Node* current = head;
+    Node* previous = NULL;
 
+    // If first node is to be deleted
+    if (head->data == key) {
 
-class Point:
+        // Only one node
+        if (head->next == head) {
+            delete head;
+            head = NULL;
+            return;
+        }
 
-    def __init__(self, x, y):
-    
-        self.x = x
-        
-        self.y = y
-        
+        Node* last = head;
 
-    def __str__(self):
-    
-        return f"({self.x}, {self.y})"
-        
+        while (last->next != head) {
+            last = last->next;
+        }
 
-    def distance(self, other):
-    
-        return math.sqrt((self.x - other.x)**2 + (self.y - other.y)**2)
-        
+        head = head->next;
+        last->next = head;
 
-p1 = Point(3, 4)
+        delete current;
+        return;
+    }
 
-p2 = Point(7, 8)
+    previous = head;
+    current = head->next;
 
-print("Point 1:", p1)
+    while (current != head && current->data != key) {
+        previous = current;
+        current = current->next;
+    }
 
-print("Point 2:", p2)
+    if (current == head) {
+        cout << "Element not found!" << endl;
+        return;
+    }
 
-print("Distance:", p1.distance(p2))
+    previous->next = current->next;
+    delete current;
+}
 
+// Display list
+void display() {
+    if (head == NULL) {
+        cout << "List is empty!" << endl;
+        return;
+    }
 
+    Node* temp = head;
 
+    do {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    } while (temp != head);
 
-        ______output______
+    cout << "Back to Head" << endl;
+}
 
+int main() {
+    insert(10);
+    insert(20);
+    insert(30);
+    insert(40);
 
+    cout << "Before deletion: ";
+    display();
 
-Point 1: (3, 4)
+    deleteNode(20);
 
-Point 2: (7, 8)
+    cout << "After deletion: ";
+    display();
 
-Distance: 5.656854249492381
+    return 0;
+}
 
 
+C]
 
 
-# 11. Dictionary functions
+#include <iostream>
+using namespace std;
 
+struct Node {
+    int data;
+    Node* next;
+};
 
+Node* head = NULL;
 
-def cube_dict():
+// Insert at end
+void insert(int value) {
+    Node* newNode = new Node();
+    newNode->data = value;
 
-    d = {x: x**3 for x in range(1, 6)}
-    
-    print(d)
-    
+    if (head == NULL) {
+        head = newNode;
+        newNode->next = head;
+        return;
+    }
 
-cube_dict()
+    Node* temp = head;
 
+    while (temp->next != head) {
+        temp = temp->next;
+    }
 
+    temp->next = newNode;
+    newNode->next = head;
+}
 
+// Search and return pointer
+Node* search(int key) {
+    if (head == NULL) {
+        return NULL;
+    }
 
-       _____output_____
-       
+    Node* temp = head;
 
+    do {
+        if (temp->data == key) {
+            return temp;
+        }
 
-{1: 1, 2: 8, 3: 27, 4: 64, 5: 125}
+        temp = temp->next;
 
+    } while (temp != head);
 
+    return NULL;
+}
 
+// Display list
+void display() {
+    if (head == NULL) {
+        cout << "List is empty!" << endl;
+        return;
+    }
 
+    Node* temp = head;
 
-# 12. Tuple Operations
+    do {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    } while (temp != head);
 
+    cout << "Back to Head" << endl;
+}
 
+int main() {
+    insert(10);
+    insert(20);
+    insert(30);
+    insert(40);
 
+    cout << "Circular Linked List: ";
+    display();
 
-t1 = (1, 2, 5, 7, 9, 2, 4, 6, 8, 10)
+    Node* result = search(30);
 
-half = len(t1)//2
+    if (result != NULL) {
+        cout << "Element found: " << result->data << endl;
+        cout << "Pointer returned: " << result << endl;
+    }
+    else {
+        cout << "Element not found!" << endl;
+    }
 
-print("First half:", t1[:half])
+    return 0;
+}
 
-print("Second half:", t1[half:])
 
 
-even_tuple = tuple(i for i in t1 if i % 2 == 0)
 
-print("Even tuple:", even_tuple)
+****PRACTICAL 4 IMPLEMENTATION OF STACK ADT**
+**
 
 
-t2 = (11, 13, 15)
+#include <iostream>
+using namespace std;
 
-t3 = t1 + t2
+#define SIZE 5
 
-print("Concatenated:", t3)
+int stack[SIZE];
+int top = -1;
 
-print("Max:", max(t3))
+// Push operation
+void push(int value) {
+    if (top == SIZE - 1) {
+        cout << "Stack Overflow!" << endl;
+    }
+    else {
+        top++;
+        stack[top] = value;
+        cout << value << " pushed into stack" << endl;
+    }
+}
 
-print("Min:", min(t3))
+// Pop operation
+void pop() {
+    if (top == -1) {
+        cout << "Stack Underflow!" << endl;
+    }
+    else {
+        cout << stack[top] << " popped from stack" << endl;
+        top--;
+    }
+}
 
+// Display operation
+void display() {
+    if (top == -1) {
+        cout << "Stack is empty!" << endl;
+    }
+    else {
+        cout << "Stack elements are: ";
 
+        for (int i = top; i >= 0; i--) {
+            cout << stack[i] << " ";
+        }
 
+        cout << endl;
+    }
+}
 
-       ______output______
-       
+int main() {
+    push(10);
+    push(20);
+    push(30);
 
+    display();
 
+    pop();
 
-First half: (1, 2, 5, 7, 9)
+    display();
 
-Second half: (2, 4, 6, 8, 10)
+    return 0;
+}
 
-Even tuple: (2, 2, 4, 6, 8, 10)
 
-Concatenated: (1, 2, 5, 7, 9, 2, 4, 6, 8, 10, 11, 13, 15)
+EVALUATION AS POSTFIX AND PRE FIX
 
-Max: 15
 
-Min: 1
+#include <iostream>
+#include <stack>
+#include <string>
+using namespace std;
 
+int main() {
+    stack<int> s;
+    string exp;
 
+    cout << "Enter postfix expression: ";
+    cin >> exp;
 
+    for (int i = 0; i < exp.length(); i++) {
 
-# 13. Exception Handling 
+        char ch = exp[i];
 
+        // If operand, push into stack
+        if (ch >= '0' && ch <= '9') {
+            s.push(ch - '0');
+        }
 
+        // If operator, perform calculation
+        else {
+            int b = s.top();
+            s.pop();
 
+            int a = s.top();
+            s.pop();
 
-try:
+            switch (ch) {
+                case '+': s.push(a + b); break;
+                case '-': s.push(a - b); break;
+                case '*': s.push(a * b); break;
 
-    name = "Aman@123"
-    
-    if not name.isalpha():
-    
-        raise ValueError("Name should contain only alphabets.")
-        
-    print("Valid name:", name)
-    
-except ValueError as e:
+                case '/':
+                    if (b == 0) {
+                        cout << "Division by zero!";
+                        return 0;
+                    }
+                    s.push(a / b);
+                    break;
+            }
+        }
+    }
 
-    print("Error:", e)
-    
+    cout << "Result = " << s.top() << endl;
 
+    return 0;
+}
 
 
+THIS ONE IS PREFIX
 
-    _____output_____
-    
+#include <iostream>
+#include <stack>
+#include <string>
+using namespace std;
 
+int main() {
+    stack<int> s;
+    string exp;
 
+    cout << "Enter prefix expression: ";
+    cin >> exp;
 
-Error: Name should contain only alphabets.
+    // Scan from right to left
+    for (int i = exp.length() - 1; i >= 0; i--) {
 
+        char ch = exp[i];
 
+        // If operand, push into stack
+        if (ch >= '0' && ch <= '9') {
+            s.push(ch - '0');
+        }
 
+        // If operator, perform calculation
+        else {
+            int a = s.top();
+            s.pop();
 
+            int b = s.top();
+            s.pop();
 
+            switch (ch) {
+                case '+': s.push(a + b); break;
+                case '-': s.push(a - b); break;
+                case '*': s.push(a * b); break;
 
- ------------END-------------
- 
+                case '/':
+                    if (b == 0) {
+                        cout << "Division by zero!";
+                        return 0;
+                    }
+                    s.push(a / b);
+                    break;
+            }
+        }
+    }
 
+    cout << "Result = " << s.top() << endl;
 
+    return 0;
+}
 
 
 
 
+**PRACTICAL 5 QUEUE ADT**
 
-                   
 
+#include <iostream>
+using namespace std;
 
+#define SIZE 5
+
+int queue[SIZE];
+int front = -1;
+int rear = -1;
+
+// Enqueue operation
+void enqueue(int value) {
+    if (rear == SIZE - 1) {
+        cout << "Queue Overflow!" << endl;
+    }
+    else {
+        if (front == -1) {
+            front = 0;
+        }
+
+        rear++;
+        queue[rear] = value;
+
+        cout << value << " inserted into queue" << endl;
+    }
+}
+
+// Dequeue operation
+void dequeue() {
+    if (front == -1 || front > rear) {
+        cout << "Queue Underflow!" << endl;
+    }
+    else {
+        cout << queue[front] << " removed from queue" << endl;
+        front++;
+
+        if (front > rear) {
+            front = rear = -1;
+        }
+    }
+}
+
+// Display operation
+void display() {
+    if (front == -1) {
+        cout << "Queue is empty!" << endl;
+    }
+    else {
+        cout << "Queue elements: ";
+
+        for (int i = front; i <= rear; i++) {
+            cout << queue[i] << " ";
+        }
+
+        cout << endl;
+    }
+}
+
+int main() {
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    display();
+
+    dequeue();
+
+    display();
+
+    return 0;
+}
+
+
+
+
+**PRACTICAL 6 BINARY SEARCH TREE**
+
+I]
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+// Create a new node
+Node* createNode(int value) {
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Insert into BST
+Node* insert(Node* root, int value) {
+
+    if (root == NULL) {
+        return createNode(value);
+    }
+
+    if (value < root->data) {
+        root->left = insert(root->left, value);
+    }
+    else if (value > root->data) {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+// Inorder traversal
+void inorder(Node* root) {
+
+    if (root != NULL) {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+
+int main() {
+
+    Node* root = NULL;
+
+    root = insert(root, 50);
+    insert(root, 30);
+    insert(root, 70);
+    insert(root, 20);
+    insert(root, 40);
+    insert(root, 60);
+    insert(root, 80);
+
+    cout << "Inorder Traversal: ";
+    inorder(root);
+
+    return 0;
+}
+
+
+II]
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+// Create a new node
+Node* createNode(int value) {
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Insert into BST
+Node* insert(Node* root, int value) {
+
+    if (root == NULL) {
+        return createNode(value);
+    }
+
+    if (value < root->data) {
+        root->left = insert(root->left, value);
+    }
+    else if (value > root->data) {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+// Search in BST
+bool search(Node* root, int key) {
+
+    if (root == NULL) {
+        return false;
+    }
+
+    if (root->data == key) {
+        return true;
+    }
+
+    if (key < root->data) {
+        return search(root->left, key);
+    }
+
+    return search(root->right, key);
+}
+
+int main() {
+
+    Node* root = NULL;
+
+    root = insert(root, 50);
+    insert(root, 30);
+    insert(root, 70);
+    insert(root, 20);
+    insert(root, 40);
+    insert(root, 60);
+    insert(root, 80);
+
+    int key;
+
+    cout << "Enter element to search: ";
+    cin >> key;
+
+    if (search(root, key)) {
+        cout << "Element found in BST!";
+    }
+    else {
+        cout << "Element not found in BST!";
+    }
+
+    return 0;
+}
+
+
+III]
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+// Create a new node
+Node* createNode(int value) {
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Insert into BST
+Node* insert(Node* root, int value) {
+
+    if (root == NULL) {
+        return createNode(value);
+    }
+
+    if (value < root->data) {
+        root->left = insert(root->left, value);
+    }
+    else if (value > root->data) {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+// Find smallest node in right subtree
+Node* findMin(Node* root) {
+
+    while (root != NULL && root->left != NULL) {
+        root = root->left;
+    }
+
+    return root;
+}
+
+// Delete a node
+Node* deleteNode(Node* root, int key) {
+
+    if (root == NULL) {
+        return root;
+    }
+
+    if (key < root->data) {
+        root->left = deleteNode(root->left, key);
+    }
+
+    else if (key > root->data) {
+        root->right = deleteNode(root->right, key);
+    }
+
+    else {
+
+        // Case 1 and Case 2
+        if (root->left == NULL) {
+            Node* temp = root->right;
+            delete root;
+            return temp;
+        }
+
+        else if (root->right == NULL) {
+            Node* temp = root->left;
+            delete root;
+            return temp;
+        }
+
+        // Case 3
+        Node* temp = findMin(root->right);
+
+        root->data = temp->data;
+
+        root->right = deleteNode(root->right, temp->data);
+    }
+
+    return root;
+}
+
+// Inorder traversal
+void inorder(Node* root) {
+
+    if (root != NULL) {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+
+int main() {
+
+    Node* root = NULL;
+
+    root = insert(root, 50);
+    insert(root, 30);
+    insert(root, 70);
+    insert(root, 20);
+    insert(root, 40);
+    insert(root, 60);
+    insert(root, 80);
+
+    cout << "Before deletion: ";
+    inorder(root);
+
+    root = deleteNode(root, 50);
+
+    cout << "\nAfter deletion: ";
+    inorder(root);
+
+    return 0;
+}
+
+
+IV]
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+// Create node
+Node* createNode(int value) {
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Insert into BST
+Node* insert(Node* root, int value) {
+
+    if (root == NULL) {
+        return createNode(value);
+    }
+
+    if (value < root->data) {
+        root->left = insert(root->left, value);
+    }
+    else if (value > root->data) {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+// Inorder: Left, Root, Right
+void inorder(Node* root) {
+
+    if (root != NULL) {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+
+// Preorder: Root, Left, Right
+void preorder(Node* root) {
+
+    if (root != NULL) {
+        cout << root->data << " ";
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+// Postorder: Left, Right, Root
+void postorder(Node* root) {
+
+    if (root != NULL) {
+        postorder(root->left);
+        postorder(root->right);
+        cout << root->data << " ";
+    }
+}
+
+int main() {
+
+    Node* root = NULL;
+
+    root = insert(root, 50);
+    insert(root, 30);
+    insert(root, 70);
+    insert(root, 20);
+    insert(root, 40);
+    insert(root, 60);
+    insert(root, 80);
+
+    cout << "Inorder Traversal: ";
+    inorder(root);
+
+    cout << "\nPreorder Traversal: ";
+    preorder(root);
+
+    cout << "\nPostorder Traversal: ";
+    postorder(root);
+
+    return 0;
+}
+
+
+
+**PRACTICAL 7 AVL TREE**
+
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    int height;
+};
+
+// Get height
+int height(Node* node) {
+    if (node == NULL)
+        return 0;
+
+    return node->height;
+}
+
+// Create a new node
+Node* createNode(int value) {
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    newNode->height = 1;
+
+    return newNode;
+}
+
+// Calculate balance factor
+int getBalance(Node* node) {
+    if (node == NULL)
+        return 0;
+
+    return height(node->left) - height(node->right);
+}
+
+// Right rotation
+Node* rightRotate(Node* y) {
+    Node* x = y->left;
+    Node* T2 = x->right;
+
+    x->right = y;
+    y->left = T2;
+
+    y->height = 1 + max(height(y->left),
+                        height(y->right));
+
+    x->height = 1 + max(height(x->left),
+                        height(x->right));
+
+    return x;
+}
+
+// Left rotation
+Node* leftRotate(Node* x) {
+    Node* y = x->right;
+    Node* T2 = y->left;
+
+    y->left = x;
+    x->right = T2;
+
+    x->height = 1 + max(height(x->left),
+                        height(x->right));
+
+    y->height = 1 + max(height(y->left),
+                        height(y->right));
+
+    return y;
+}
+
+// Insert into AVL Tree
+Node* insert(Node* node, int value) {
+
+    if (node == NULL)
+        return createNode(value);
+
+    if (value < node->data)
+        node->left = insert(node->left, value);
+
+    else if (value > node->data)
+        node->right = insert(node->right, value);
+
+    else
+        return node;
+
+    // Update height
+    node->height = 1 + max(height(node->left),
+                           height(node->right));
+
+    int balance = getBalance(node);
+
+    // LL Case
+    if (balance > 1 && value < node->left->data)
+        return rightRotate(node);
+
+    // RR Case
+    if (balance < -1 && value > node->right->data)
+        return leftRotate(node);
+
+    // LR Case
+    if (balance > 1 && value > node->left->data) {
+        node->left = leftRotate(node->left);
+        return rightRotate(node);
+    }
+
+    // RL Case
+    if (balance < -1 && value < node->right->data) {
+        node->right = rightRotate(node->right);
+        return leftRotate(node);
+    }
+
+    return node;
+}
+
+// Inorder traversal
+void inorder(Node* root) {
+    if (root != NULL) {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+
+int main() {
+
+    Node* root = NULL;
+
+    root = insert(root, 30);
+    root = insert(root, 20);
+    root = insert(root, 10);
+    root = insert(root, 40);
+    root = insert(root, 50);
+
+    cout << "Inorder Traversal: ";
+    inorder(root);
+
+    return 0;
+}
+
+II]
+
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    int height;
+};
+
+// Get height
+int height(Node* node) {
+    if (node == NULL)
+        return 0;
+
+    return node->height;
+}
+
+// Create new node
+Node* createNode(int value) {
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    newNode->height = 1;
+
+    return newNode;
+}
+
+// Get balance factor
+int getBalance(Node* node) {
+    if (node == NULL)
+        return 0;
+
+    return height(node->left) - height(node->right);
+}
+
+// Right rotation
+Node* rightRotate(Node* y) {
+    Node* x = y->left;
+    Node* T2 = x->right;
+
+    x->right = y;
+    y->left = T2;
+
+    y->height = 1 + max(height(y->left),
+                        height(y->right));
+
+    x->height = 1 + max(height(x->left),
+                        height(x->right));
+
+    return x;
+}
+
+// Left rotation
+Node* leftRotate(Node* x) {
+    Node* y = x->right;
+    Node* T2 = y->left;
+
+    y->left = x;
+    x->right = T2;
+
+    x->height = 1 + max(height(x->left),
+                        height(x->right));
+
+    y->height = 1 + max(height(y->left),
+                        height(y->right));
+
+    return y;
+}
+
+// Insert into AVL
+Node* insert(Node* node, int value) {
+
+    if (node == NULL)
+        return createNode(value);
+
+    if (value < node->data)
+        node->left = insert(node->left, value);
+
+    else if (value > node->data)
+        node->right = insert(node->right, value);
+
+    else
+        return node;
+
+    node->height = 1 + max(height(node->left),
+                           height(node->right));
+
+    int balance = getBalance(node);
+
+    // LL Case
+    if (balance > 1 && value < node->left->data)
+        return rightRotate(node);
+
+    // RR Case
+    if (balance < -1 && value > node->right->data)
+        return leftRotate(node);
+
+    // LR Case
+    if (balance > 1 && value > node->left->data) {
+        node->left = leftRotate(node->left);
+        return rightRotate(node);
+    }
+
+    // RL Case
+    if (balance < -1 && value < node->right->data) {
+        node->right = rightRotate(node->right);
+        return leftRotate(node);
+    }
+
+    return node;
+}
+
+// Search in AVL Tree
+bool search(Node* root, int key) {
+
+    if (root == NULL)
+        return false;
+
+    if (root->data == key)
+        return true;
+
+    if (key < root->data)
+        return search(root->left, key);
+
+    return search(root->right, key);
+}
+
+int main() {
+
+    Node* root = NULL;
+
+    root = insert(root, 30);
+    root = insert(root, 20);
+    root = insert(root, 10);
+    root = insert(root, 40);
+    root = insert(root, 50);
+
+    int key;
+
+    cout << "Enter element to search: ";
+    cin >> key;
+
+    if (search(root, key))
+        cout << "Element found in AVL Tree!";
+    else
+        cout << "Element not found in AVL Tree!";
+
+    return 0;
+}
+
+
+
+
+
+
+    return 0;
+}
